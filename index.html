@@ -62,7 +62,7 @@ header .btn{min-height:44px;padding:4px 20px;white-space:nowrap}
 <section class="hero">
   <div class="say">
     <h1>Cookies <br>by Annie</h1>
-    <p>Hi, I’m Annie! I make cookies for your showers, your bachelorettes and your best friend’s big day. Tell me everything :)</p>
+    <p>Hi, I’m Annie! I make cookies for your most special occasions. Tell me everything :)</p>
     <div class="acts"><a class="btn" href="#order">Design your box</a><button class="btn alt" data-chat>Just message me</button></div>
   </div>
   <div id="art" role="img" aria-label="Drawings of decorated cookies: a vintage heart cake, a gown, a teddy bear, pressed flowers, champagne and more"></div>
@@ -246,24 +246,28 @@ const TIERS = [   // price per cookie; a dozen is 12 times that
 /* --------------------------------------- */
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
-/* Colors: name, icing, piping */
-const PAL={rose:['Dusty rose and ivory','#dda9a6','#fffaf3'],ivory:['Ivory and black','#fffdf8','#1d1b1a'],blue:['Soft blue and white','#a3dccf','#ffffff'],blush:['Blush and gold','#f5d3d0','#b98a35'],sage:['Sage and cream','#aebf9f','#fff9ea'],lilac:['Lilac and white','#cfc0e3','#ffffff'],butter:['Butter and white','#f4d98a','#ffffff'],honey:['Honey and cream','#c99f70','#fff6e6'],navy:['Navy and gold','#24365e','#e3bd63'],rouge:['Rouge and pink','#b92f45','#fbdfe0'],red:['Red and white','#bb1f2b','#ffffff'],evergreen:['Evergreen and cream','#2f5d46','#fff9ea'],winter:['Winter blue','#2f7fc4','#ffffff'],pumpkin:['Pumpkin and black','#e58a3a','#1d1b1a'],midnight:['Midnight and bone','#2a2632','#f4efe4']};
+/* Colors: name, icing, piping. A mix lists several pairs and uses them all */
+const PAL={confetti:['Confetti mix','#f0709a','#ffffff',[['#f0709a','#ffffff'],['#59b7e3','#ffffff'],['#f7c93f','#e8505b'],['#63c0a0','#ffffff'],['#9d7fd1','#ffe27a']]],
+ summer:['Summer mix','#fff3d0','#ee8b3a',[['#f78f73','#ffffff'],['#8fd0d8','#ffffff'],['#f9d65c','#ffffff'],['#79b98a','#ffffff']]],
+ pastel:['Pastel mix','#cdbbe6','#ffffff',[['#cdbbe6','#ffffff'],['#ffffff','#f29bb5'],['#a8dcc8','#ffffff'],['#f9b7c6','#ffffff'],['#fbe08d','#ffffff']]],
+ babyblue:['Baby blue and white','#9fcbea','#ffffff'],hotpink:['Hot pink and red','#f48bb3','#c4203c'],electric:['Hot pink and white','#e84c8b','#ffffff'],tangerine:['Tangerine and pink','#f58a4b','#ffd3e0'],
+ rose:['Dusty rose and ivory','#dda9a6','#fffaf3'],ivory:['Ivory and black','#fffdf8','#1d1b1a'],blue:['Soft blue and white','#a3dccf','#ffffff'],blush:['Blush and gold','#f5d3d0','#b98a35'],sage:['Sage and cream','#aebf9f','#fff9ea'],lilac:['Lilac and white','#cfc0e3','#ffffff'],butter:['Butter and white','#f4d98a','#ffffff'],honey:['Honey and cream','#c99f70','#fff6e6'],navy:['Navy and gold','#24365e','#e3bd63'],rouge:['Rouge and pink','#b92f45','#fbdfe0'],red:['Red and white','#bb1f2b','#ffffff'],evergreen:['Evergreen and cream','#2f5d46','#fff9ea'],winter:['Winter blue','#2f7fc4','#ffffff'],pumpkin:['Pumpkin and black','#e58a3a','#1d1b1a'],midnight:['Midnight and bone','#2a2632','#f4efe4']};
 
 /* Each occasion: its own colors and its own five designs */
 const YEAR_ROUND={
  'Wedding':[['ivory','blush','sage','blue'],['cake','dress','tux','bouquet','plaque']],
- 'Engagement':[['ivory','blush','blue','navy'],['solitaire','toast','envelope','ring','calendar']],
- 'Bachelorette':[['blush','rouge','lilac','ivory'],['boot','disco','shades','champ','lips']],
+ 'Engagement':[['blue','ivory','blush','navy'],['solitaire','toast','envelope','ring','calendar']],
+ 'Bachelorette':[['hotpink','electric','tangerine','lilac'],['boot','disco','shades','champ','lips']],
  'Bridal shower':[['rose','ivory','sage','blue'],['bride','fheart','wreath','peony','dress']],
- 'Baby shower':[['honey','blue','lilac','sage'],['onesie','bear','rattle','bottle','hotair']],
- 'Birthday':[['blush','lilac','butter','winter'],['number','cupcake','balloons','gift','cherries']],
- 'Get-together':[['butter','blue','sage','ivory'],['daisy','coupe','melon','mug','cherries']]};
+ 'Baby shower':[['babyblue','honey','pastel','sage'],['onesie','bear','rattle','bottle','hotair']],
+ 'Birthday':[['confetti','winter','electric','lilac'],['number','cupcake','balloons','gift','cherries']],
+ 'Get-together':[['summer','butter','blue','sage'],['daisy','coupe','melon','mug','cherries']]};
 /* Holidays appear by themselves about four months ahead and drop off two weeks before, the next two at a time */
 const SUN=(y,m,n)=>new Date(y,m,1+(7-new Date(y,m,1).getDay())%7+7*(n-1));
 const EASTER=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,k=h+l-7*m+114;return new Date(y,(k/31|0)-1,k%31+1)};
 const HOLIDAYS=[
  ['Valentine’s Day',y=>new Date(y,1,14),['rouge','blush','red','ivory'],['heart','rose','strawberry','vheart','envelope']],
- ['Easter',EASTER,['lilac','butter','blue','blush'],['egg','bunny','carrot','tulip','daisy']],
+ ['Easter',EASTER,['pastel','lilac','butter','blue'],['egg','bunny','carrot','tulip','daisy']],
  ['Mother’s Day',y=>SUN(y,4,2),['blush','lilac','sage','butter'],['tulip','fheart','rose','bouquet','peony']],
  ['Graduation',y=>new Date(y,4,22),['navy','ivory','evergreen','red'],['cap','diploma','year','laurel','books']],
  ['Fourth of July',y=>new Date(y,6,4),['red','navy','winter','ivory'],['popsicle','fire','star','melon','gift']],
@@ -329,7 +333,7 @@ const D={
  ring:['Ring box',SQ,(b,l)=>ln('M22 22H78V78H22Z',b,l?4:2)+(l?`<path d="M22 22H78V78H22Z" fill="none" stroke="${b}" stroke-width="9" stroke-dasharray="1.6 3" opacity=".75"/>`:'')+ci(50,56,12,G,3.4)+fl('M50 32L57 39L50 47L43 39Z','#fff')+ln('M50 32L57 39L50 47L43 39Z',G,1.6)],
  solitaire:['Ring','M34 5H66L80 22L62 42A30 30 0 1 1 38 42L20 22Z',(b,l)=>fl('M35 10H65L74 22L50 41L26 22Z','#fff')+ln('M35 10H65L74 22L50 41L26 22ZM26 22H74M42 22L50 41L58 22L50 10L42 22',l>1?G:'#8c857d',1.5)+ci(50,69,20,G,5.5)+(l?dots([[50,49],[42,51],[58,51]],1.6,'#fff'):'')],
  toast:['Champagne','M50 4L90 25V75L50 96L10 75V25Z',(b,l)=>[[-1,36],[1,64]].map(([s,x])=>`<g transform="rotate(${s*7} ${x} 50)"><path d="M${x-7} 42L${x-5} 57Q${x} 63 ${x+5} 57L${x+7} 42Z" fill="${G}"/>${ln(`M${x-8} 30L${x-6} 56Q${x} 65 ${x+6} 56L${x+8} 30M${x} 63V80M${x-7} 80H${x+7}`,b,1.8)}${l?mb(x,68,b,.5):''}</g>`).join('')+dots([[45,22],[54,18],[50,27]],1.9,G)],
- champ:['Champagne bottle','M42 4H58V28Q74 38 74 54V91Q74 96 69 96H31Q26 96 26 91V54Q26 38 42 28Z',(b,l,t,a)=>fl('M41 3H59V25H41Z',G)+fl('M26 55H74V83H26Z',b)+hr(50,69,1,l>1?G:a)+(l?ln('M28 60H72M28 78H72',a,1.2):'')],
+ champ:['Champagne bottle','M42 4H58V28Q74 38 74 54V91Q74 96 69 96H31Q26 96 26 91V54Q26 38 42 28Z',(b,l,t,a)=>fl('M41 3H59V25H41Z',l>1?G:b)+fl('M26 55H74V83H26Z',b)+hr(50,69,1,l>1?G:a)+(l?ln('M28 60H72M28 78H72',a,1.2):'')],
  envelope:['Envelope','M11 18H89Q94 18 94 23V79Q94 84 89 84H11Q6 84 6 79V23Q6 18 11 18Z',(b,l,t,a,e)=>ln('M9 82L40 50M91 82L60 50',b)+ln('M9 21L50 56L91 21',b,2.4)+ci(50,53,10,l>1?G:RED)+hr(50,53,.55,'#fff')+(l?dots([[20,72],[80,72]],1.8,b):'')],
  calendar:['Calendar',SQ,(b,l,t,a,e)=>fl('M8 8H92V30H8Z',b)+dots([[30,19],[70,19]],3,a)+dots([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].filter(i=>i!==12).map(i=>[22+i%5*14,42+(i/5|0)*13]),2.3,b)+hr(50,68,.95,l>1?G:RED)],
  butterfly:['Butterfly','M50 34Q60 8 84 10Q98 14 92 36Q88 52 72 54Q88 62 82 78Q74 92 62 84Q54 78 50 66Q46 78 38 84Q26 92 18 78Q12 62 28 54Q12 52 8 36Q2 14 16 10Q40 8 50 34Z',(b,l,t,a,e)=>ln('M56 43Q66 20 82 19Q88 34 72 45ZM44 43Q34 20 18 19Q12 34 28 45ZM56 60Q70 62 72 75M44 60Q30 62 28 75',b)+ln('M50 38V68',e,4)+(l?dots([[75,30],[25,30],[64,75],[36,75]],2.6,e):'')],
@@ -394,7 +398,11 @@ const nameOf=k=>k==='own'?'Your own design':D[k][0];
 const EMPTY=()=>({v:3,step:0,max:0,chat:false,occ:'',pal:'',ca:'#e9d8ee',cb:'#5b3f73',boxes:[[]],cur:0,tier:1,mono:'',age:'',yr:'',date:'',what:'',desc:'',photos:[],notes:'',email:'',phone:'',done:false});
 let S={...EMPTY(),name:''},fresh=null,seen='';
 const pk=()=>S.boxes[S.cur], all=()=>[...new Set(S.boxes.flat())];
-const col=()=>S.pal==='own'?[S.ca,S.cb]:PAL[S.pal]?PAL[S.pal].slice(1):S.occ&&OCC[S.occ]?PAL[OCC[S.occ][0][0]].slice(1):['#fffdf8','#1d1b1a'];
+const col=()=>S.pal==='own'?[S.ca,S.cb]:PAL[S.pal]?PAL[S.pal].slice(1,3):S.occ&&OCC[S.occ]?PAL[OCC[S.occ][0][0]].slice(1,3):['#fffdf8','#1d1b1a'];
+const palKey=()=>PAL[S.pal]?S.pal:OCC[S.occ]?OCC[S.occ][0][0]:'ivory';
+const duo=i=>{const m=S.pal!=='own'&&PAL[palKey()][3];if(m)return m[i%m.length];const [a,b]=col();return i%2?[b,a]:[a,b]};
+const tint=i=>{const m=S.pal!=='own'&&PAL[palKey()][3];return m?m[i%m.length]:col()};
+const dotsFor=k=>PAL[k][3]?PAL[k][3].slice(0,4).map(x=>x[0]):PAL[k].slice(1,3);
 const title=()=>OCC[S.occ]?S.occ:S.what.trim()||(S.occ?'Something else':'Your box');
 const custom=()=>all().includes('own')||!all().length;
 const cost=()=>S.boxes.length*12*TIERS[S.tier].c;
@@ -406,7 +414,7 @@ const setOcc=o=>{if(o===S.occ)return;S.boxes=S.boxes.map(b=>b.filter(k=>k==='own
 const each=b=>{const n=b.length;return n?b.map((k,i)=>`${nameOf(k)} ×${12/n}`).join(', '):''};
 
 /* Collections */
-$('#grid').innerHTML=Object.entries(OCC).map(([o,[p,d,when]])=>{const [,a,b]=PAL[p[0]];return `<button class="item" data-go="${o}"><span class="ph">${d.slice(0,4).map((k,i)=>cookie(k,i%3?b:a,i%3?a:b,2)).join('')}</span><b>${o}</b><small>${when?'Order by '+when:'From $5 a cookie'}</small></button>`}).join('');
+$('#grid').innerHTML=Object.entries(OCC).map(([o,[p,d,when]])=>{const [,a,b,m]=PAL[p[0]],lv=['Bachelorette','Baby shower','Birthday'].includes(o)?1:2;return `<button class="item" data-go="${o}"><span class="ph">${d.slice(0,4).map((k,i)=>cookie(k,...(m?m[i%m.length]:i%3?[b,a]:[a,b]),lv)).join('')}</span><b>${o}</b><small>${when?'Order by '+when:'From $5 a cookie'}</small></button>`}).join('');
 $('#grid').onclick=e=>{const b=e.target.closest('[data-go]');if(b){setOcc(b.dataset.go);S.step=1;draw(true);go()}};
 const chat=()=>{S.chat=true;S.step=4;draw(true);go()};
 document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=chat);
@@ -416,9 +424,9 @@ $('#tiers').innerHTML=TIERS.map((t,i)=>`<li><span class="trio">${[['cake','#fffd
 /* Box */
 const btn=(a,on,inner,cls='opt',dis)=>`<button class="${cls}" ${a} aria-pressed="${!!on}" ${dis?'disabled':''}>${inner}</button>`;
 const box=()=>{
- const [a,b]=col(),P=pk(),n=P.length;let h='';
- for(let i=0;i<12;i++){const c=i%4,r=i>>2,k=n&&P[i%n],f=(r+c)%2;
-  h+=`<div class="slot ${k&&(fresh==='all'||fresh===k)?'new':''}" style="--i:${r+c}">${k?cookie(k,f?b:a,f?a:b,S.tier):''}</div>`}
+ const P=pk(),n=P.length;let h='';
+ for(let i=0;i<12;i++){const c=i%4,r=i>>2,k=n&&P[i%n];
+  h+=`<div class="slot ${k&&(fresh==='all'||fresh===k)?'new':''}" style="--i:${r+c}">${k?cookie(k,...duo(r+c),S.tier):''}</div>`}
  $('#slots').innerHTML=h;fresh=null;
  $('#slots').setAttribute('aria-label',n?'In this dozen: '+each(P):'An empty cookie box');
  $('#bname').textContent=title();
@@ -446,7 +454,7 @@ const facts=()=>{const full=S.boxes.filter(b=>b.length),L=[];
 const rows=()=>facts().map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
 const order=()=>({subject:'Cookie order: '+title(),name:S.name.trim(),email:S.email.trim(),phone:S.phone.trim(),message:facts().map(f=>f.join(': ')).join('\n')});
 const nav=(ok=true,t='Next',x='')=>`<div class="row"><button class="btn" id="next" ${ok?'':'disabled'}>${t}</button>${x}${S.step?'<button class="link" id="back">Back</button>':''}</div>`;
-const tiles=L=>{const [a,b]=col(),full=pk().length===4;return L.map(k=>btn(`data-k="${k}"`,pk().includes(k),cookie(k,a,b,S.tier)+`<span>${nameOf(k)}</span>`,'opt',full&&!pk().includes(k))).join('')};
+const tiles=L=>{const full=pk().length===4;return L.map((k,i)=>btn(`data-k="${k}"`,pk().includes(k),cookie(k,...tint(i),S.tier)+`<span>${nameOf(k)}</span>`,'opt',full&&!pk().includes(k))).join('')};
 const pics=()=>`<div class="ups">${S.photos.map((p,i)=>`<span class="up"><img src="${p}" alt="Your photo ${i+1}"><button data-rm="${i}" aria-label="Remove photo ${i+1}">×</button></span>`).join('')}${S.photos.length<3?`<span class="add"><input type="file" id="file" accept="image/*" multiple><label for="file">${S.photos.length?'Add another photo':'Add a photo'}</label></span>`:''}</div><p id="fmsg" class="hint" aria-live="polite"></p>`;
 const perso=()=>Object.entries(TXT).filter(([k])=>pk().includes(k)).map(([k,x])=>`<label class="letters"><span>${x[1]}</span><input id="${x[0]}" data-for="${k}" maxlength="${x[2]}" autocomplete="off" ${k==='plaque'?'autocapitalize="characters"':'inputmode="numeric"'} placeholder="${x[4]||x[3]}" value="${esc(S[x[0]])}"></label>`).join('');
 const ownForm=()=>`<div class="mine"><label><span>What would you like on your cookie?</span><textarea id="desc" rows="2" maxlength="400">${esc(S.desc)}</textarea></label>${pics()}</div>`;
@@ -454,7 +462,7 @@ const ASK=[['Names or a date','I’d like names or a date on the cookies: '],['M
 const V=[
  ()=>`<h3 tabindex="-1">What’s the occasion?</h3><div class="opts" style="margin-top:18px">${[...Object.keys(OCC),OTHER].map(o=>btn(`data-occ="${o}"`,S.occ===o,`<span>${o}${OCC[o]&&OCC[o][2]?`<small>Order by ${OCC[o][2]}</small>`:''}</span>`)).join('')}</div><div class="row"><button class="link" data-chat2>Skip this and just tell me what you want</button></div>`,
  ()=>{const o=OCC[S.occ]?OCC[S.occ][0]:Object.keys(PAL);
-  return `<h3 tabindex="-1">Pick your colors</h3><p>${S.occ===OTHER?'Pick a pair or mix your own.':'A few pairs I like for this. You can mix your own too.'}</p>${S.occ===OTHER?`<label><span>What’s the occasion?</span><input id="what" maxlength="60" value="${esc(S.what)}"></label>`:''}<div class="opts">${o.map(i=>btn(`data-pal="${i}"`,S.pal===i,`<span class="sw"><i style="background:${PAL[i][1]}"></i><i style="background:${PAL[i][2]}"></i></span><span>${PAL[i][0]}</span>`)).join('')}${btn('data-pal="own"',S.pal==='own',`<span class="sw"><i style="background:${S.ca}"></i><i style="background:${S.cb}"></i></span><span>My own colors</span>`)}</div>${S.pal==='own'?`<div class="row"><label><span>Icing</span><input type="color" id="ca" value="${S.ca}"></label><label><span>Piping</span><input type="color" id="cb" value="${S.cb}"></label></div>`:''}${nav(!!S.pal)}`},
+  return `<h3 tabindex="-1">Pick your colors</h3><p>${S.occ===OTHER?'Pick a pair or mix your own.':'A few pairs I like for this. You can mix your own too.'}</p>${S.occ===OTHER?`<label><span>What’s the occasion?</span><input id="what" maxlength="60" value="${esc(S.what)}"></label>`:''}<div class="opts">${o.map(i=>btn(`data-pal="${i}"`,S.pal===i,`<span class="sw">${dotsFor(i).map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${PAL[i][0]}</span>`)).join('')}${btn('data-pal="own"',S.pal==='own',`<span class="sw"><i style="background:${S.ca}"></i><i style="background:${S.cb}"></i></span><span>My own colors</span>`)}</div>${S.pal==='own'?`<div class="row"><label><span>Icing</span><input type="color" id="ca" value="${S.ca}"></label><label><span>Piping</span><input type="color" id="cb" value="${S.cb}"></label></div>`:''}${nav(!!S.pal)}`},
  ()=>{const n=pk().length,oth=S.occ===OTHER,m=S.boxes.length,L=oth?['own',...Object.keys(D).filter(k=>k!=='bow')]:[...OCC[S.occ][1],'own'];
   const done=S.boxes.every(b=>b.length);
   return `<h3 tabindex="-1">Pick your cookies</h3><p>Up to four designs in each dozen, split evenly.</p><div class="doz" role="group" aria-label="Dozens">${S.boxes.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===S.cur}">Dozen ${i+1}</button>`).join('')}${m<6?'<button id="plus">+ Add a dozen</button>':''}${m>1?`<button class="link" id="minus">Remove dozen ${S.cur+1}</button>`:''}</div>${oth&&pk().includes('own')?ownForm():''}<div class="opts shapes ${oth?'long':''}">${tiles(L)}</div>${perso()}${!oth&&pk().includes('own')?ownForm():''}${done||m<2?'':`<p class="hint">Dozen ${S.boxes.findIndex(b=>!b.length)+1} is still empty.</p>`}${nav(done&&ownOk(),'Next','<button class="btn alt" id="auto">Surprise me</button>')}`},
@@ -502,7 +510,7 @@ $('#panel').oninput=e=>{const t=e.target;if(!['date','name','mono','age','yr','n
  if(t.id==='desc'){valid();$('#next').disabled=!(ownOk()&&S.boxes.every(b=>b.length))}
  if(t.id==='notes')$('#next').disabled=S.chat&&!S.notes.trim();
  if(t.id==='what')$('#bname').textContent=title();
- if(t.dataset.for){box();const v=$(`[data-k="${t.dataset.for}"] svg`);if(v)v.outerHTML=cookie(t.dataset.for,...col(),S.tier)}
+ if(t.dataset.for){box();const v=$(`[data-k="${t.dataset.for}"] svg`);if(v)v.outerHTML=cookie(t.dataset.for,...tint([...$('.shapes').children].indexOf(v.closest('.opt'))),S.tier)}
  if(t.id==='ca'||t.id==='cb')box()};
 const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,i.width*k|0);c.height=Math.max(1,i.height*k|0);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
 $('#panel').addEventListener('change',async e=>{if(e.target.id!=='file')return;let bad=0,at=S.step;for(const f of [...e.target.files].slice(0,3-S.photos.length)){try{S.photos.push(await shrink(f))}catch{bad++}}
