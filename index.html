@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annie Rasmussen cookies</title>
-<meta name="claude:search" content="An online shop for hand-decorated royal icing cookies, in white with black calligraphy and gold. Visitors browse illustrated collections by occasion and design their own box of a dozen in a guided six-step order builder with designs for each event, or describe their own idea and add a photo, then send the request by email or Instagram. Like a small boutique bakery or Etsy shop.">
+<meta name="claude:search" content="An online shop for hand-decorated royal icing cookies, in white with black calligraphy and gold. Visitors browse illustrated collections by occasion and design their own box of a dozen in a guided six-step order builder with designs for each event, or describe their own idea and add a photo, then send the order without leaving the page. Like a small boutique bakery or Etsy shop.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
 <style>
 /* White stationery: copperplate script, ink, gold leaf from her engagement cookies. One light palette by design. */
@@ -171,7 +171,10 @@ input[type=color]{width:60px;padding:4px}
 .sumline{margin:16px 0 0!important;font-size:21px;color:var(--ink)!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #order .chips{flex-wrap:wrap;overflow:visible}#order .chips button{border:1.5px solid #cfc6bb}#panel>.hint{margin:14px 0 0}
-.two{margin-top:6px}
+.two{margin-top:6px}#say:empty{display:none}
+#panel h3.script{font-size:clamp(44px,5vw,58px);line-height:1.1;margin-bottom:12px}
+.next{list-style:none;margin:22px 0 14px;padding:0}.next li{position:relative;padding:0 0 18px 34px}.next li::before{content:"";position:absolute;left:4px;top:7px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#f0dfb4 45%,var(--leaf));box-shadow:0 0 0 1px #c5a867}.next li:not(:last-child)::after{content:"";position:absolute;left:10px;top:25px;bottom:-3px;border-left:1px solid #d9c79c}.next b{font-weight:500}
+.recap{margin:0 0 22px}.recap summary{padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;width:max-content}
 </style>
 <section id="order"><div class="in">
   <h2>Design your box</h2>
@@ -220,7 +223,7 @@ footer .script{font-size:46px}footer p{margin:0;color:#d9d4cf}
 </div></section>
 <section id="questions"><div class="in"><h2>Questions</h2><div>
   <div class="qa open"><h3><button id="q0" aria-expanded="true" aria-controls="a0">How far ahead should I order?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a0" role="region" aria-labelledby="q0"><div><p>Two weeks for most orders. Four weeks for weddings and anything in December.</p></div></div></div>
-  <div class="qa"><h3><button id="q1" aria-expanded="false" aria-controls="a1">Is my order confirmed when I send it?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Not yet. I’ll reply with a final quote, and a 50% deposit holds your date.</p></div></div></div>
+  <div class="qa"><h3><button id="q1" aria-expanded="false" aria-controls="a1">Is my order confirmed when I send it?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a1" role="region" aria-labelledby="q1"><div><p>Not yet. I’ll send you a final price, and a 50% deposit holds your date.</p></div></div></div>
   <div class="qa"><h3><button id="q2" aria-expanded="false" aria-controls="a2">Can you match an invitation or a color?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a2" role="region" aria-labelledby="q2"><div><p>Yes. Mix your own colors in the box builder and add a photo of the invitation.</p></div></div></div>
   <div class="qa"><h3><button id="q3" aria-expanded="false" aria-controls="a3">How do I get my cookies?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a3" role="region" aria-labelledby="q3"><div><p>Local handoff in Arizona. I’ll contact you directly to set a time and place.</p></div></div></div>
   <div class="qa"><h3><button id="q4" aria-expanded="false" aria-controls="a4">What about allergies?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></h3><div class="ans" id="a4" role="region" aria-labelledby="q4"><div><p>I bake in a home kitchen that handles common allergens, so I can’t promise allergen-free cookies. Ask me for the ingredient list before you order.</p></div></div></div>
@@ -232,7 +235,8 @@ footer .script{font-size:46px}footer p{margin:0;color:#d9d4cf}
 <script>
 {
 /* ---- Edit these when they're ready ---- */
-const EMAIL = '';      // order email, e.g. 'hello@example.com'
+const ORDER_URL = '';  // where orders are sent, e.g. a Formspree form link. Blank = demo, nothing is sent
+const EMAIL = '';      // email shown in the footer
 const INSTAGRAM = '';  // handle without the @
 const TIKTOK = '';     // handle without the @
 const TIERS = [   // price per cookie; a dozen is 12 times that
@@ -269,7 +273,7 @@ const HOLIDAYS=[
 const upcoming=now=>HOLIDAYS.flatMap(([n,f,p,d])=>[0,1].map(k=>{const t=f(now.getFullYear()+k),by=new Date(t.getFullYear(),t.getMonth(),t.getDate()-(t.getMonth()===11?28:14));return {n,p,d,t,by}})).filter(h=>h.by>=new Date(now.getFullYear(),now.getMonth(),now.getDate())&&h.t-now<125*864e5).sort((a,b)=>a.t-b.t).slice(0,2);
 const OCC={...YEAR_ROUND};
 for(const h of upcoming(new Date()))OCC[h.n]=[h.p,h.d,h.by.toLocaleDateString('en-US',{month:'long',day:'numeric'})];
-const OTHER='Something else', STEPS=['Occasion','Colors','Cookies','Detail','Notes','Send'];
+const OTHER='Something else', STEPS=['Occasion','Colors','Cookies','Detail','Notes','Review'];
 
 /* Drawing helpers */
 const G='#c9a24a',LEAF='#7d9767',RED='#bb1f2b';
@@ -387,7 +391,7 @@ const cookie=(k,a,b,l)=>{if(k==='own')return own();const [,d,f]=D[k],id='k'+uid+
 const nameOf=k=>k==='own'?'Your own design':D[k][0];
 
 /* State: one list of designs for each dozen */
-const EMPTY=()=>({v:3,step:0,max:0,chat:false,occ:'',pal:'',ca:'#e9d8ee',cb:'#5b3f73',boxes:[[]],cur:0,tier:1,mono:'',age:'',yr:'',date:'',what:'',desc:'',photos:[],notes:''});
+const EMPTY=()=>({v:3,step:0,max:0,chat:false,occ:'',pal:'',ca:'#e9d8ee',cb:'#5b3f73',boxes:[[]],cur:0,tier:1,mono:'',age:'',yr:'',date:'',what:'',desc:'',photos:[],notes:'',email:'',phone:'',done:false});
 let S={...EMPTY(),name:''},fresh=null,seen='';
 const pk=()=>S.boxes[S.cur], all=()=>[...new Set(S.boxes.flat())];
 const col=()=>S.pal==='own'?[S.ca,S.cb]:PAL[S.pal]?PAL[S.pal].slice(1):S.occ&&OCC[S.occ]?PAL[OCC[S.occ][0][0]].slice(1):['#fffdf8','#1d1b1a'];
@@ -418,9 +422,9 @@ const box=()=>{
  $('#slots').innerHTML=h;fresh=null;
  $('#slots').setAttribute('aria-label',n?'In this dozen: '+each(P):'An empty cookie box');
  $('#bname').textContent=title();
- $('#bcost').textContent=S.step>2&&n?price():'';
+ $('#bcost').textContent=(S.step>2||S.done)&&n?price():'';
  $('#bin').textContent=n?(S.boxes.length>1?`Dozen ${S.cur+1} of ${S.boxes.length}: `:'In your dozen: ')+each(P):S.chat?'No designs picked. Just tell me what you’d like.':'';
- const shut=S.step===5,R=$('#ribbon'),was=R.hidden;R.hidden=$('#cover').hidden=!shut;$('#cover span').textContent=S.name.trim()?'For '+S.name.trim().split(' ')[0]:'';
+ const shut=S.done,R=$('#ribbon'),was=R.hidden;R.hidden=$('#cover').hidden=!shut;$('#cover span').textContent=S.name.trim()?'For '+S.name.trim().split(' ')[0]:'';
  const look=S.pal+S.ca+S.cb+S.tier+S.cur;if(seen!==look&&!calm())$('#slots').animate([{opacity:.25},{opacity:1}],{duration:600,easing:'ease-out'});seen=look;
  $('#stack').innerHTML=S.boxes.length>1?S.boxes.slice(1).map(()=>'<i></i>').join(''):'';
  if(shut){R.style.setProperty('--rb',S.pal==='ivory'?'#1d1b1a':G);if(was)R.innerHTML=`<svg viewBox="0 0 100 100"><path d="${D.bow[1]}" fill="var(--rb)" stroke="var(--rb)" stroke-width="4" stroke-linejoin="round"/>${ln('M42 44Q28 32 16 32M58 44Q72 32 84 32M43 40Q50 36 57 40V57Q50 60 43 57Z','#ffffff73',1.6)}</svg>`}
@@ -435,11 +439,12 @@ const facts=()=>{const full=S.boxes.filter(b=>b.length),L=[];
  full.forEach((b,i)=>L.push([full.length>1?'Dozen '+(i+1):'Cookies',each(b)]));
  for(const [k,x] of Object.entries(TXT))if(all().includes(k))L.push([D[k][0],S[x[0]].trim()||'Not decided yet']);
  if(S.desc.trim()&&all().includes('own'))L.push(['My design',S.desc.trim()]);
- if(S.photos.length)L.push(['Photos',nPh()+' to attach']);
+ if(S.photos.length)L.push(['Photos',nPh()]);
  L.push(['Date',niceDate()]);
  if(S.notes.trim())L.push(['Also',S.notes.trim()]);
  L.push(['Price',custom()?'Custom quote':`$${cost()}, ${S.boxes.length*12} cookies at $${TIERS[S.tier].c} each`]);return L};
-const letter=()=>`Hi Annie,\n\n${all().length?'I put together a cookie order on your site.':'I’d like to ask about ordering cookies.'}\n\n${facts().map(f=>f.join(': ')).join('\n')}\n\nThanks!\n${S.name.trim()}`;
+const rows=()=>facts().map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+const order=()=>({subject:'Cookie order: '+title(),name:S.name.trim(),email:S.email.trim(),phone:S.phone.trim(),message:facts().map(f=>f.join(': ')).join('\n')});
 const nav=(ok=true,t='Next',x='')=>`<div class="row"><button class="btn" id="next" ${ok?'':'disabled'}>${t}</button>${x}${S.step?'<button class="link" id="back">Back</button>':''}</div>`;
 const tiles=L=>{const [a,b]=col(),full=pk().length===4;return L.map(k=>btn(`data-k="${k}"`,pk().includes(k),cookie(k,a,b,S.tier)+`<span>${nameOf(k)}</span>`,'opt',full&&!pk().includes(k))).join('')};
 const pics=()=>`<div class="ups">${S.photos.map((p,i)=>`<span class="up"><img src="${p}" alt="Your photo ${i+1}"><button data-rm="${i}" aria-label="Remove photo ${i+1}">×</button></span>`).join('')}${S.photos.length<3?`<span class="add"><input type="file" id="file" accept="image/*" multiple><label for="file">${S.photos.length?'Add another photo':'Add a photo'}</label></span>`:''}</div><p id="fmsg" class="hint" aria-live="polite"></p>`;
@@ -454,12 +459,13 @@ const V=[
   const done=S.boxes.every(b=>b.length);
   return `<h3 tabindex="-1">Pick your cookies</h3><p>Up to four designs in each dozen, split evenly.</p><div class="doz" role="group" aria-label="Dozens">${S.boxes.map((b,i)=>`<button data-b="${i}" aria-pressed="${i===S.cur}">Dozen ${i+1}</button>`).join('')}${m<6?'<button id="plus">+ Add a dozen</button>':''}${m>1?`<button class="link" id="minus">Remove dozen ${S.cur+1}</button>`:''}</div>${oth&&pk().includes('own')?ownForm():''}<div class="opts shapes ${oth?'long':''}">${tiles(L)}</div>${perso()}${!oth&&pk().includes('own')?ownForm():''}${done||m<2?'':`<p class="hint">Dozen ${S.boxes.findIndex(b=>!b.length)+1} is still empty.</p>`}${nav(done&&ownOk(),'Next','<button class="btn alt" id="auto">Surprise me</button>')}`},
  ()=>`<h3 tabindex="-1">How much detail?</h3><p>Your box changes as you pick.</p><div class="opts one">${TIERS.map((t,i)=>{const [a,b]=col(),k=pk().find(x=>x!=='own')||'plaque';return btn(`data-t="${i}"`,S.tier===i,`<span class="peek">${cookie(k,a,b,i)}</span><span style="flex:1"><b>$${t.c} a cookie</b><small>${t.d}</small></span>`)}).join('')}</div>${custom()?'<p class="hint">Your own design gets its own quote, so this just gives me an idea.</p>':`<p class="sumline">${S.boxes.length*12} cookies, $${cost()}</p>`}${nav()}`,
- ()=>`<h3 tabindex="-1">${S.chat?'Tell me what you want':'Anything else?'}</h3><p>${S.chat?'Write it however you like. We’ll figure out the rest together.':'Tell me anything I should know, or anything you didn’t see.'}</p><div class="chips" role="group" aria-label="Add to your message">${ASK.map((q,i)=>`<button data-ask="${i}">${q[0]}</button>`).join('')}</div><label><span class="sr">Your message</span><textarea id="notes" rows="5" maxlength="900">${esc(S.notes)}</textarea></label>${pics()}<div class="two"><label><span>When do you need them?</span><input type="date" id="date" value="${esc(S.date)}"></label><label><span>Your name</span><input id="name" autocomplete="name" maxlength="60" value="${esc(S.name)}"></label></div><p class="hint" id="soon" aria-live="polite">${soon()}</p>${nav(!S.chat||S.notes.trim(),'Box it up')}`,
- ()=>`<h3 tabindex="-1">Ready to send</h3><p>I’ll write back with a final price. You don’t pay anything yet.</p><dl id="sum">${facts().map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>${S.photos.length?`<p class="note"><b>Attach your ${S.photos.length>1?nPh():'photo'} before you send.</b> Photos aren’t included automatically.</p>`:''}<div class="row"><a class="btn" id="mail" href="mailto:${EMAIL}?subject=${encodeURIComponent('Cookies: '+title())}&body=${encodeURIComponent(letter())}">Email it to me</a><button class="btn alt" id="insta">Copy for Instagram</button><button class="link" id="back">Back</button><button class="link" id="again">Start over</button></div><p id="say" aria-live="polite">${EMAIL?'Or write to '+esc(EMAIL)+'.':'Placeholder: email and Instagram aren’t connected yet.'}</p>`];
+ ()=>`<h3 tabindex="-1">${S.chat?'Tell me what you want':'Anything else?'}</h3><p>${S.chat?'Write it however you like. We’ll figure out the rest together.':'Tell me anything I should know, or anything you didn’t see.'}</p><div class="chips" role="group" aria-label="Add to your message">${ASK.map((q,i)=>`<button data-ask="${i}">${q[0]}</button>`).join('')}</div><label><span class="sr">Your message</span><textarea id="notes" rows="5" maxlength="900">${esc(S.notes)}</textarea></label>${pics()}<label class="letters"><span>When do you need them?</span><input type="date" id="date" value="${esc(S.date)}"></label><p class="hint" id="soon" aria-live="polite">${soon()}</p>${nav(!S.chat||S.notes.trim(),'Review order')}`,
+ ()=>S.done?`<div class="thanks"><h3 tabindex="-1" class="script">Thank you${S.name.trim()?', '+esc(S.name.trim().split(' ')[0]):''}</h3>${ORDER_URL?`<p>I have your order. I’ll write to you at ${esc(S.email.trim())}.</p>`:'<p class="note"><b>This is a preview, so your order wasn’t sent.</b> Online orders aren’t open yet.</p>'}<ol class="next"><li><b>I’ll look it over</b> and send you a final price.</li><li><b>A 50% deposit</b> holds your date.</li><li><b>I bake,</b> and we’ll set a time and place to hand them over.</li></ol><details class="recap"><summary>See what you ordered</summary><dl id="sum">${rows()}</dl></details><button class="btn alt" id="again">Start another order</button></div>`
+ :`<h3 tabindex="-1">Look it over</h3><p>You don’t pay anything yet. I’ll send you a final price first.</p><dl id="sum">${rows()}</dl><div class="two"><label><span>Your name</span><input id="name" autocomplete="name" maxlength="60" value="${esc(S.name)}"></label><label><span>Email</span><input id="email" type="email" autocomplete="email" maxlength="120" value="${esc(S.email)}"></label></div><label class="letters"><span>Phone, if you’d rather get a text</span><input id="phone" type="tel" autocomplete="tel" maxlength="30" value="${esc(S.phone)}"></label><p class="hint" id="say" role="alert"></p><div class="row"><button class="btn" id="send">Send my order</button><button class="link" id="back">Back</button></div>`];
 const draw=focus=>{
  const P=$('#pearls');if(!P.children.length)P.innerHTML=STEPS.map((s,i)=>`<li><button data-s="${i}" aria-label="${s}"><i></i><span>${s}</span></button></li>`).join('');
  P.style.setProperty('--p',S.step/5);
- [...P.querySelectorAll('button')].forEach((b,i)=>{const ok=S.chat?(i===0||i>=4&&i<=Math.max(S.step,4)):i<=S.max;b.className=ok&&i!==S.step?'done':'';b.disabled=!ok;i===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ [...P.querySelectorAll('button')].forEach((b,i)=>{const ok=S.done?false:S.chat?(i===0||i>=4&&i<=Math.max(S.step,4)):i<=S.max;b.className=(ok||S.done)&&i!==S.step?'done':'';b.disabled=!ok;i===S.step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
  const q=$('.long')?.scrollTop;
  $('#panel').classList.toggle('go',!!focus);$('#panel').innerHTML=V[S.step]();box();
  if(!focus&&$('.long'))$('.long').scrollTop=q||0;
@@ -483,10 +489,15 @@ $('#panel').onclick=async e=>{const b=e.target.closest('button,a');if(!b)return;
  if(b.id==='auto'){const pool=OCC[S.occ]?OCC[S.occ][1]:Object.keys(D).filter(k=>k!=='bow'),mine=pk().includes('own')?['own']:[];S.boxes[S.cur]=[...mine,...[...pool].sort(()=>Math.random()-.5)].slice(0,4);fresh='all';return keep('#auto')}
  if(b.id==='next')return to(S.step+1);
  if(b.id==='back')return to(S.chat&&S.step===4?0:S.step-1);
- if(b.id==='again'){S={...EMPTY(),name:S.name};return draw(true)}
- if(b.id==='mail')$('#say').textContent='If your email didn’t open, use “Copy for Instagram” and paste it anywhere.';
- if(b.id==='insta'){try{await navigator.clipboard.writeText(letter());$('#say').innerHTML=INSTAGRAM?`Copied. Paste it in a message to <a href="https://instagram.com/${encodeURIComponent(INSTAGRAM)}" target="_blank" rel="noopener">@${esc(INSTAGRAM)}</a>.`:'Copied. Paste it into a message to me.'}catch{$('#say').textContent='Copying was blocked. Select the details shown here and copy them instead.'}}};
-$('#panel').oninput=e=>{const t=e.target;if(!['date','name','mono','age','yr','notes','ca','cb','what','desc'].includes(t.id))return;S[t.id]=t.value;
+ if(b.id==='again'){S={...EMPTY(),name:S.name,email:S.email,phone:S.phone};draw(true);return go()}
+ if(b.id==='send'){const say=$('#say'),bad=!S.name.trim()?['name','Add your name so I know who to write to.']:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())?['email','That email doesn’t look right. Check it and try again.']:0;
+  if(bad){say.textContent=bad[1];$('#'+bad[0]).focus();return}
+  b.disabled=true;b.textContent='Sending…';say.textContent='';
+  try{if(ORDER_URL){const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(order())});if(!r.ok)throw 0}
+   S.done=true;draw(true);go()}
+  catch{b.disabled=false;b.textContent='Send my order';say.textContent='That didn’t go through. Your order is still here, so please try again.'}}};
+$('#panel').oninput=e=>{const t=e.target;if(!['date','name','mono','age','yr','notes','ca','cb','what','desc','email','phone'].includes(t.id))return;S[t.id]=t.value;
+ if(t.id==='name'||t.id==='email')$('#say').textContent='';
  if(t.id==='date')$('#soon').textContent=soon();
  if(t.id==='desc'){valid();$('#next').disabled=!(ownOk()&&S.boxes.every(b=>b.length))}
  if(t.id==='notes')$('#next').disabled=S.chat&&!S.notes.trim();
